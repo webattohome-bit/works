@@ -1,0 +1,300 @@
+@charset "utf-8";
+/* CSS Document */
+
+/*以下リセットCSS↓*/
+body,
+div,
+dl,dt,dd,
+ul,ol,li,
+h1,h2,h3,h4,h5,h6,
+pre,
+form,
+fieldset,
+input,
+textarea,
+p,
+blockquote,
+th,td{
+	margin:0; 
+	padding:0; 
+}
+
+table{
+	border-collapse:collapse; 
+	border-spacing:0; 
+}
+
+fieldset,img{
+	border:0;
+}
+
+address,
+caption,
+cite,
+code,
+dfn,
+em,strong,
+th,
+var {
+	font-style:normal;
+	font-weight:normal;
+}
+
+ol,ul li{
+	list-style-type:none;
+}
+
+caption,th {
+	text-align:left; 
+}
+
+h1,h2,h3,h4,h5,h6{
+	font-size:100%;
+	font-weight:normal;
+}
+
+q:before,
+q:after {
+	content:'';
+}
+
+abbr,acronym {
+	border:0;
+}
+/* ↑以上リセットCSS */
+
+/* 共通設定 */
+body{
+	width:100%;
+	margin:0;
+	padding:0;
+	font-size:1em;
+	line-height:1.6em;
+	background-color:#f4ede9;
+	font-family: "Meiryo", "メイリオ", "Segoe UI", sans-serif;
+  	word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+header{
+	background-color:#ffffff;
+	height:95px;
+}
+
+h1{
+	position:relative;
+	top:20px;
+ 	left:20px;
+	z-index:1;
+}
+
+h1 img{
+ max-width:30px;
+}
+
+footer{
+	text-align:center;
+}
+
+footer a{
+	color:#ffffff;
+	text-decoration:none;
+}
+
+footer a:hover{
+	color:#000000;
+}
+
+footer nav{
+	background-color:#1b144a;
+	padding:10px 0;
+	font-size:0.95em;
+}
+
+footer p{
+ 	background-color:#000000;
+	font-size:0.7em;
+	padding:3px 0;
+	color:#ffffff;
+	text-align:center;
+}
+
+
+
+/*PCのメニュー*/
+@media (min-width: 767px) {
+	
+.menu ul{
+	display:flex;
+	width: 767px;
+	margin:auto;
+	padding-top:12px;
+	border-top:7px solid #006837;
+}
+	
+.menu ul li{
+	display:inline-flex;
+	margin:auto;
+}
+	
+.menu ul li a{
+	padding:1em;
+	text-decoration:none;
+	color:#006837;
+	border-radius:20px;
+}
+
+.menu ul li a:hover{
+	text-decoration:none;
+	background-color:#006837;
+	color:#ffffff;
+}
+	
+h1{
+	display:none;
+}
+
+footer ul{
+	padding-top:1em;
+	padding-bottom:1em;
+}
+	
+footer nav ul{
+	display:flex;
+	margin:auto;
+	width:500px;
+	margin-right:45%;
+}
+	
+footer nav ul li{
+	display:inline-flex;
+	margin:auto;
+	border-right:2px solid #ffffff;
+	padding-right:3em;
+}
+
+#border-no{
+	border:0;
+}
+
+}
+/*スマホのみのメニュー*/
+@media (max-width: 767px) {
+header{
+	height:70px;
+	border-top:5px solid #006837;
+}
+	
+/*ハンバーガーメニュー スマホのみ*/
+.menu-wrapper{
+	position: relative;
+}
+
+.menu-icon{
+	width:30px;
+	height:30px;
+	position:fixed; /* ← fixedにして常に左上固定 */
+	top:20px;
+	right:20px;
+	cursor:pointer;
+	z-index:3;
+	display:inline-block;
+	animation: dilute 10s forwards; 
+}
+	
+@keyframes dilute {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+.menu-icon span {
+	display:block;
+	height:0.2em;
+	margin:0.3em 0;
+	background:#009245;
+	border-radius:1em;
+	transition:0.4s;
+}
+
+/* ハンバーガーがXに変形 */
+#menu-toggle:checked + .menu-icon span:nth-child(1) {
+	transform: translateY(5px) rotate(45deg);
+}
+
+#menu-toggle:checked + .menu-icon span:nth-child(2) {
+	opacity: 0;
+}
+	
+#menu-toggle:checked + .menu-icon span:nth-child(3) {
+	transform: translateY(-10px) rotate(-45deg);
+}
+
+/* オーバーレイ背景 */
+.overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.5);
+	opacity: 0;
+	pointer-events: none;
+	transition: 0.4s;
+	z-index: 1;
+}
+
+#menu-toggle:checked ~ .overlay {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* メニュー本体（左から出す） */
+.menu {
+	position: fixed;
+	top: 0;
+	left: -250px; /* ← 初期位置を左へ */
+	width: 250px;
+	height: 100%;
+	background: #fff;
+	box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+	transition: left 0.4s ease;
+	z-index: 2;
+}
+
+#menu-toggle:checked ~ .menu {
+	left: 0; /* ← 開いたときは左0へ */
+}
+
+.menu ul {
+  	list-style: none;
+  	padding: 60px 20px;
+}
+
+.menu li {
+	margin: 20px 0;
+}
+
+.menu a {
+	text-decoration: none;
+	color: #333;
+	font-size: 1em;
+	transition: color 0.3s;
+}
+
+.menu a:hover {
+	color:#009245;
+}
+	
+/*フッター*/
+	
+footer nav{
+	padding-top:1em;
+}
+
+footer nav ul li{
+	text-align: center;
+	padding-bottom:0.5em;
+}	
+}
+}

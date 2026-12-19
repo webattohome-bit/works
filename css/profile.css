@@ -1,0 +1,139 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* 共通設定 */
+
+
+article h2{
+	color:#1b144a;
+	font-weight:bold;
+	font-size:1.5em;
+	text-align: center;
+	padding-top:1em;
+}
+
+.name_rogo{
+	padding-top:1em;
+	padding-bottom:1em;
+	color:#006837;
+	text-align:center;
+	font-size:1.5em;
+}
+
+article dl dt{
+	color:#1b144a;
+	font-size:1.3em;
+	text-align:center;
+}
+
+.b_white2 img{
+	max-width:90%;
+}
+
+#license li{
+	list-style-type:circle;
+	list-style-position:inside;
+	
+}
+
+/*スマホのみ*/
+@media (max-width: 767px) {	
+
+
+
+.name_rogo li{
+	padding-bottom:0.5em;
+}
+
+.b_white,.b_white2{
+	background-color:#ffffff;
+}
+	
+.b_white{
+	text-align:center;		
+}
+	
+.b_white2{
+	display:table;
+	margin: 0 auto;
+	padding-top:15px;
+	padding-bottom:15px;
+}
+
+.b_white2 li{
+	display:table-cell;
+	text-align:center;
+}
+	
+.b_white2 img{
+	text-align:center;
+}
+	
+dl{
+	padding-top:15px;
+	padding-bottom:10px;
+}
+	
+dl dt{
+	padding-bottom:10px;
+}
+	
+dl dd{
+	padding-bottom:10px;
+}
+	
+#license li{
+	text-indent:0.5em;
+}
+	
+}
+
+
+/*PCのみ*/
+@media (min-width: 767px) {
+.name_rogo{
+	display:table;
+	margin:auto;
+	padding-right:1.5em;
+}
+	
+.name_rogo li{
+	display:table-cell;
+	vertical-align:middle;
+}
+	
+.rogo_center{
+	padding-right:1em;
+	padding-left:1em;
+	}
+}
+
+/*PCのメニュー*/
+@media (min-width: 767px) {
+.broad{
+	display:table;
+	margin:auto;
+	padding-bottom:1em;
+}
+	
+.job,.b_white2{
+	display:table-cell;
+    vertical-align:top;
+}
+
+.b_white2 img{
+	max-width:100%;
+	height:auto;
+}
+
+.b_white2{
+	width:250px;
+}
+	
+.b_white,.license_b{
+	border:solid 1px #f15a24;
+	margin:10px;
+	padding:10px;
+}
+
+}

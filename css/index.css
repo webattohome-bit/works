@@ -1,0 +1,153 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* 共通設定 */
+main{
+	background-image:url("../img/common/floral-print.png");
+	background-repeat:repeat;
+	border-bottom:2.5px solid #006837;
+}
+
+article{
+	text-align:center;
+	padding-bottom:1em;
+}
+
+article h2{
+	color:#006837;
+	padding:0.5em 0;
+}
+
+a{
+	text-decoration:underline;
+	color:#000000;
+}
+
+a:hover{
+	text-decoration:none;
+	color:#7C7C7C;
+}
+
+/*PC向けのスタイル*/
+@media (min-width: 767px) {
+	
+main{
+	width: 100%;
+}
+	
+main ul{
+	background-image:url("../img/top/main-rogo.png");
+	background-repeat:no-repeat;
+	background-position: center;
+	display:table;
+	margin:auto;
+	padding:2em;
+}
+
+main ul li{
+	display:table-cell;
+	padding:0 1em;
+}
+	
+main ul li img{
+	max-width: 100%;
+}
+	
+article h2{
+	font-size:1.5em;
+}
+	
+.main_make{
+	animation-name:main_make;
+	animetion-delay:5s;
+	animation-duration:5.5s;
+	animaniton-fill-mode:forwards;
+	opacity: 0;
+	animation-fill-mode: both;
+}
+	
+@keyframes main_make{
+		0%{
+		    transform: translateX(-100%);
+		}
+		100%{
+			teansform:translateY(0);
+			transform: translateX(0); 
+			opacity:1;
+		}
+	}
+	
+.main_product{
+	animation-name:main_product;
+	animetion-delay:5s;
+	animation-duration:5.5s;
+	animaniton-fill-mode:forwards;
+	opacity: 0;
+	animation-fill-mode: both;
+}
+
+	
+@keyframes main_product{
+		0%{
+		    transform: translateX(100%);
+		}
+		100%{
+			teansform:translateY(0);
+			transform: translateX(0); 
+			opacity:1;
+		}
+	}
+}
+	
+/*スマホのみのメニュー*/
+@media (max-width: 767px) {
+	
+.main-mobile{
+	position: relative;
+	height: 300px;
+	margin:0 auto;
+	padding: 0 auto;
+	text-align: center;
+}
+		
+.main-mobile ul{
+	margin: 0;
+	padding: 0;
+}
+	
+.main-mobile ul img{
+	max-width:100%;
+	max-height:300px; 
+	margin: 0 auto 0;
+	padding: 0 auto;			
+}
+
+.main-mobile ul li{
+	width:100%;
+	height: 100%;
+	position: absolute;
+	top:0;
+	left:0;
+	animation-iteration-count: infinite;
+	animation-duration:10s;
+}
+
+.main_make{
+	animation-name:main_make1;
+	animation-delay: -5s;
+}
+
+.main_product{
+	animation-name:main_make1;
+	animation-delay: 10s opacity:0;
+}
+	
+@keyframes main_make1{
+		0%{opacity: 0;}
+		50%{opacity: 1;
+			opacity: 0;			
+		}
+	}		
+	}	
+
+}
